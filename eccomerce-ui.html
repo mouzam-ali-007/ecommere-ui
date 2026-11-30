@@ -27,6 +27,9 @@
             </div>
         </header>
 
+        <button class="view-wishlist-btn" onclick="openWishlist()">
+    ❤️ View Wishlist
+</button>
         <main class="product-grid">
 
             <!-- Product 1 -->
@@ -595,6 +598,21 @@
 
         </main>
     </div>
+
+    <!-- Wishlist Section -->
+<section class="wishlist-section" id="wishlistSection"
+    style="display: none;">
+
+    <h2>My Wishlist ❤️</h2>
+
+    <div class="wishlist-products" id="wishlistProducts">
+    </div>
+
+    <button class="continue-btn" onclick="closeWishlist()">
+        Continue Shopping
+    </button>
+
+</section>
 
     !-- Checkout Page -->
 <div class="checkout-page" id="checkoutPage" style="display: none;">

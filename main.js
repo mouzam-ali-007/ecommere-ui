@@ -400,3 +400,126 @@ function closeOrderSuccess() {
         .classList.remove("active");
 
 }
+
+// Wishlist Functionality
+
+let wishlist = [];
+
+// Add or Remove Product from Wishlist
+function addToWishlist(button) {
+
+    const productCard = button.closest(".product-card");
+
+    const productName = productCard.querySelector("h3").textContent;
+    const productImage = productCard.querySelector(".product-image img").src;
+
+    const existingProduct = wishlist.find(
+        item => item.name === productName
+    );
+
+    if (existingProduct) {
+
+        wishlist = wishlist.filter(
+            item => item.name !== productName
+        );
+
+        button.innerHTML = "♡";
+
+    } else {
+
+        wishlist.push({
+            name: productName,
+            image: productImage
+        });
+
+        button.innerHTML = "♥";
+
+    }
+
+    console.log(wishlist);
+}
+
+// Connect All Heart Buttons
+document.querySelectorAll(".wishlist").forEach((button) => {
+
+    button.addEventListener("click", function () {
+        addToWishlist(this);
+    });
+
+});
+
+// Open Wishlist
+function openWishlist() {
+
+    const wishlistSection = document.getElementById("wishlistSection");
+    const wishlistProducts = document.getElementById("wishlistProducts");
+
+    wishlistSection.style.display = "block";
+
+    wishlistProducts.innerHTML = "";
+
+    if (wishlist.length === 0) {
+
+        wishlistProducts.innerHTML = "<p>Your wishlist is empty.</p>";
+
+    } else {
+
+        wishlist.forEach((item) => {
+
+           wishlistProducts.innerHTML += `
+    <div class="wishlist-item">
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+
+        <button class="remove-wishlist-btn"
+            onclick="removeWishlistItem(${wishlist.indexOf(item)})">
+            Remove from Wishlist
+        </button>
+    </div>
+`; 
+
+        });
+
+    }
+
+    wishlistSection.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// Close Wishlist
+function closeWishlist() {
+
+    document.getElementById("wishlistSection").style.display = "none";
+
+    document.querySelector(".product-grid").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// Remove Product from Wishlist
+
+function removeWishlistItem(index) {
+
+    const removedProduct = wishlist[index];
+
+    // Remove Product
+    wishlist.splice(index, 1);
+
+    // Reset Product Heart Button
+    document.querySelectorAll(".product-card").forEach((card) => {
+
+        const productName = card.querySelector("h3").textContent;
+
+        if (productName === removedProduct.name) {
+            card.querySelector(".wishlist").innerHTML = "♡";
+        }
+
+    });
+
+    // Refresh Wishlist
+    openWishlist();
+
+}
