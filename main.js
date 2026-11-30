@@ -257,3 +257,146 @@ window.closeShoppingCart = function () {
     shoppingCartModal.classList.remove("active");
 
 };
+
+// Open Checkout Page
+function openCheckout() {
+
+    // Close Shopping Cart
+    document.getElementById("shoppingCartModal")
+        .classList.remove("active");
+
+    // Show Checkout Page
+    const checkoutPage = document.getElementById("checkoutPage");
+
+    checkoutPage.style.display = "block";
+
+    // Get Checkout Elements
+    const orderSummary = document.getElementById("checkoutOrderSummary");
+    const checkoutTotal = document.getElementById("checkoutTotal");
+
+    // Clear Previous Products
+    orderSummary.innerHTML = "";
+
+    // Calculate Grand Total
+    let grandTotal = 0;
+
+    // Display Cart Products
+    cart.forEach((item) => {
+
+        const itemTotal = item.price * item.quantity;
+
+        grandTotal += itemTotal;
+
+        const product = document.createElement("div");
+        product.classList.add("checkout-item");
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.name;
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("h4");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent =
+            "$" + item.price.toFixed(2) +
+            " × " + item.quantity +
+            " = $" + itemTotal.toFixed(2);
+
+        details.appendChild(name);
+        details.appendChild(price);
+
+        product.appendChild(image);
+        product.appendChild(details);
+
+        orderSummary.appendChild(product);
+
+    });
+
+    // Show Total
+    checkoutTotal.textContent =
+        "Grand Total: $" + grandTotal.toFixed(2);
+
+    // Scroll to Checkout
+    checkoutPage.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// Place Order
+function placeOrder() {
+
+    const name = document.getElementById("customerName").value.trim();
+    const email = document.getElementById("customerEmail").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const city = document.getElementById("customerCity").value.trim();
+    const postal = document.getElementById("customerPostal").value.trim();
+
+    // Check Customer Details
+    if (!name || !email || !phone || !address || !city || !postal) {
+        alert("Please fill in all customer and shipping details.");
+        return;
+    }
+
+    // Check Cart
+    if (cart.length === 0) {
+        alert("Your shopping cart is empty.");
+        return;
+    }
+
+    // Get Selected Payment Method
+    const selectedPayment = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    );
+
+    if (!selectedPayment) {
+        alert("Please select a payment method.");
+        return;
+    }
+
+    // Calculate Order Total
+    let total = 0;
+
+    cart.forEach((item) => {
+        total += item.price * item.quantity;
+    });
+
+    // Generate Order Number
+    const orderNumber = "ORD-" + Date.now().toString().slice(-6);
+
+    // Payment Method Name
+    const paymentMethod =
+        selectedPayment.value === "cod"
+            ? "Cash on Delivery"
+            : "Credit / Debit Card";
+
+    // Show Order Details
+    document.getElementById("successOrderNumber").textContent = orderNumber;
+    document.getElementById("successCustomerName").textContent = name;
+    document.getElementById("successPaymentMethod").textContent = paymentMethod;
+    document.getElementById("successOrderTotal").textContent =
+        "$" + total.toFixed(2);
+
+    // Hide Checkout Page
+    document.getElementById("checkoutPage").style.display = "none";
+
+    // Show Confirmation Popup
+    document.getElementById("orderSuccessModal")
+        .classList.add("active");
+
+    // Clear Cart
+    cart = [];
+
+}
+
+// Close Order Confirmation
+function closeOrderSuccess() {
+
+    document.getElementById("orderSuccessModal")
+        .classList.remove("active");
+
+}
