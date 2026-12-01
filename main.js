@@ -265,10 +265,13 @@ function openCheckout() {
     document.getElementById("shoppingCartModal")
         .classList.remove("active");
 
-    // Show Checkout Page
-    const checkoutPage = document.getElementById("checkoutPage");
+// Hide Checkout Page
+const checkoutPage = document.getElementById("checkoutPage");
+checkoutPage.style.display = "none";
 
-    checkoutPage.style.display = "block";
+// Show Login Page
+const loginPage = document.getElementById("loginPage");
+loginPage.style.display = "flex";
 
     // Get Checkout Elements
     const orderSummary = document.getElementById("checkoutOrderSummary");
@@ -319,8 +322,8 @@ function openCheckout() {
     checkoutTotal.textContent =
         "Grand Total: $" + grandTotal.toFixed(2);
 
-    // Scroll to Checkout
-    checkoutPage.scrollIntoView({
+    // Scroll to Login Page
+    loginPage.scrollIntoView({
         behavior: "smooth"
     });
 
@@ -523,3 +526,116 @@ function removeWishlistItem(index) {
     openWishlist();
 
 }
+
+// Login Form Functionality
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get Login Details
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    // Get Registered User
+    const savedUser = localStorage.getItem("registeredUser");
+
+    // Check If Account Exists
+    if (!savedUser) {
+        alert("No account found! Please Sign Up first.");
+        return;
+    }
+
+    const user = JSON.parse(savedUser);
+
+    // Verify Email and Password
+    if (
+        email === user.email.toLowerCase() &&
+        password === user.password
+    ) {
+
+        alert("Login Successful!");
+
+        // Hide Login Page
+        document.getElementById("loginPage").style.display = "none";
+
+        // Show Checkout Page
+        const checkoutPage = document.getElementById("checkoutPage");
+        checkoutPage.style.display = "block";
+
+        // Scroll to Checkout
+        checkoutPage.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } else {
+        alert("Invalid Email or Password!");
+    }
+
+});
+
+// Open Sign Up Page
+document.getElementById("signupLink").addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("signupPage").style.display = "flex";
+
+    document.getElementById("signupPage").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+// Back to Login Page
+document.getElementById("backToLogin").addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("signupPage").style.display = "none";
+
+    document.getElementById("loginPage").style.display = "flex";
+
+    document.getElementById("loginPage").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+// Sign Up Form Functionality
+document.getElementById("signupForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Check Password Match
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    // Save User Details
+    const user = {
+        name: name,
+        email: email,
+        password: password
+    };
+
+    localStorage.setItem("registeredUser", JSON.stringify(user));
+
+    alert("Account created successfully!");
+
+    // Clear Sign Up Form
+    document.getElementById("signupForm").reset();
+
+    // Open Login Page
+    document.getElementById("signupPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+
+});
